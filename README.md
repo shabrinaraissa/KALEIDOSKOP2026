@@ -9,7 +9,7 @@ Majalah web 30 halaman. Situs statis, dibuka dari `index.html`.
 
 ```json
 {
-  "rakor-dmr": "rakor.jpg",
+  "gfo-cup": "gfo.jpg",
   "momen-candid": "candid.jpg"
 }
 ```
