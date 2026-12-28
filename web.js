@@ -31,7 +31,7 @@ function start(p){p.classList.add('on');if(p===hp)hp.querySelectorAll('.hb').for
 const io=new IntersectionObserver(q=>q.forEach(x=>{if(x.isIntersecting){x.target.classList.add('see');io.unobserve(x.target)}}),{root:stage,rootMargin:'0px 0px -12% 0px'});
 function stop(p){p.classList.remove('on');p.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load();v.remove()});
   p.querySelectorAll('.cnt').forEach(e=>{if(e.dataset.f)e.textContent=e.dataset.f})}
-function count(e){const f=e.dataset.f??=e.textContent,m=/^(±?)(\d+)(?:,(\d+))?(%?)$/.exec(f);if(!m)return;const d=m[3]?.length||0,to=+(m[2]+'.'+(m[3]||0)),t0=performance.now(),p=e.closest('.pg');
+function count(e){const f=e.dataset.f??=e.textContent,m=/^([±>]?)(\d+)(?:,(\d+))?(%?)$/.exec(f);if(!m)return;const d=m[3]?.length||0,to=+(m[2]+'.'+(m[3]||0)),t0=performance.now(),p=e.closest('.pg');
   (function k(t){if(!p.classList.contains('on')){e.textContent=f;return}const u=Math.min(1,Math.max(0,(t-t0)/1300)),q=1-(1-u)**4;e.textContent=u===1?f:m[1]+(to*q).toFixed(d).replace('.',',')+m[4];if(u<1)requestAnimationFrame(k)})(t0)}
 function go(i){if(busy)return;i=Math.max(0,Math.min(N-1,i));const to=lead(i);if(to===cur)return;const f=to>cur;
   if(!mv){show(to);stage.scrollTo(0,0);return}
