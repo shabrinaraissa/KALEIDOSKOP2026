@@ -1,6 +1,6 @@
 # Kaleidoskop DMR 2026
 
-Majalah web 40 halaman. Situs statis, dibuka dari `index.html`.
+Majalah web 30 halaman. Situs statis, dibuka dari `index.html`.
 
 ## Mengisi slot foto
 

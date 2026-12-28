@@ -53,7 +53,7 @@ $('#zoom').onclick=()=>{zoom=!zoom;$('#zoom').textContent=zoom?'Perkecil':'Perbe
 $('#toc').onclick=()=>{$('#menu').hidden=false;$('#menu .x').focus()};$('#menu .x').onclick=()=>$('#menu').hidden=true;
 names.forEach((n,i)=>{const b=document.createElement('button'),im=document.createElement('i');im.style.backgroundPosition=`${i%8/7*100}% ${(i>>3)/4*100}%`;b.append(im,`${i+1}. ${n}`);b.onclick=()=>{$('#menu').hidden=true;go(i)};$('#mg').append(b)});
 // mobil di peta perjalanan: melaju menyambung ke halaman sebelah
-const road=x=>{const u=((x%794)+794)%794;return 800-(u<397?u:794-u)*.5774};
+const road=x=>{const u=((x%794)+794)%794;return 760-(u<397?u:794-u)*.5774};
 (function drive(t){requestAnimationFrame(drive);if(!mv||busy)return;const v=[...book.querySelectorAll('.on .car')];if(!v.length)return;const W=794*v.length+130,X=(t/1000*150)%W-65;
   v.forEach((c,i)=>{const x=X-794*i;c.style.left=x+'px';c.style.top=road(x)-1+'px';face(c,((x%794)+794)%794<397?'y':'x')})})(0);
 // foto diperbesar
