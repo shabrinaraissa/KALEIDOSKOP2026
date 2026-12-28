@@ -9,7 +9,7 @@ document.querySelectorAll('.stag').forEach(s=>[...s.children].forEach((e,i)=>e.s
 // mobil: posisi awal
 document.querySelectorAll('.car').forEach(c=>{c.dataset.l=c.style.left;c.dataset.t=c.style.top;c.dataset.r=c.firstChild.style.transform});
 // halaman yang tampil bersama: [1] [2,3] ... [40]
-// di HP, bentangan Championship (hal. 16-17) tampil sebagai satu halaman panjang
+// di HP, bentangan Championship (hal. 18-19) tampil sebagai satu halaman panjang
 const HP=names.indexOf('Championship: pain point'),hp=$('#hp'),tall=i=>one&&i===HP,el=i=>tall(i)?hp:pages[i];
 const pair=i=>one?[i]:i===0?[null,0]:i%2?[i,i+1<N?i+1:null]:[i-1,i];
 const lead=i=>one?(i===HP+1?HP:i):i===0?0:i%2?i:i-1;
