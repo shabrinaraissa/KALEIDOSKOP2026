@@ -6,10 +6,8 @@ let cur=0, one=false, zoom=false, busy=false, mv=true;
 // urutan muncul
 for(const p of pages) for(const q of ['.phi','.tile','.jc','.toc>a']) p.querySelectorAll(q).forEach((e,i)=>e.style.setProperty('--i',i));
 document.querySelectorAll('.stag').forEach(s=>[...s.children].forEach((e,i)=>e.style.setProperty('--i',i)));
-// mobil: dua arah hadap
-document.querySelectorAll('.car').forEach(c=>{c.dataset.l=c.style.left;c.dataset.t=c.style.top;const k=/car_(.)/.exec(c.innerHTML)[1];c.dataset.k=k;
-  c.innerHTML='<img class="cy" src="img/car_y.png" alt=""><img class="cx" src="img/car_x.png" alt="">';face(c,k)});
-function face(c,k){c.querySelector('.cx').style.opacity=k==='x'?1:0;c.querySelector('.cy').style.opacity=k==='y'?1:0}
+// mobil: posisi awal
+document.querySelectorAll('.car').forEach(c=>{c.dataset.l=c.style.left;c.dataset.t=c.style.top;c.dataset.r=c.firstChild.style.transform});
 // halaman yang tampil bersama: [1] [2,3] ... [40]
 // di HP, bentangan Championship (hal. 16-17) tampil sebagai satu halaman panjang
 const HP=names.indexOf('Championship: pain point'),hp=$('#hp'),tall=i=>one&&i===HP,el=i=>tall(i)?hp:pages[i];
@@ -56,10 +54,10 @@ $('#anim').onclick=()=>{mv=!mv;tog();show(cur)};
 $('#zoom').onclick=()=>{zoom=!zoom;$('#zoom').textContent=zoom?'Perkecil':'Perbesar';fit()};
 $('#toc').onclick=()=>{$('#menu').hidden=false;$('#menu .x').focus()};$('#menu .x').onclick=()=>$('#menu').hidden=true;
 names.forEach((n,i)=>{const b=document.createElement('button'),im=document.createElement('i');im.style.backgroundPosition=`${i%8/7*100}% ${(i>>3)/4*100}%`;b.append(im,`${i+1}. ${n}`);b.onclick=()=>{$('#menu').hidden=true;go(i)};$('#mg').append(b)});
-// mobil di peta perjalanan: melaju menyambung ke halaman sebelah
-const road=x=>{const u=((x%794)+794)%794;return 760-(u<397?u:794-u)*.5774};
+// mobil di peta perjalanan: jalan menanjak terus dari halaman ke halaman (rumus sama dengan jalan() di r3.py)
+const road=X=>950-57.3*(.4+.262*X/70.18-.3*Math.sin(2*Math.PI*X/794));
 (function drive(t){requestAnimationFrame(drive);if(!mv||busy)return;const v=[...book.querySelectorAll('.on .car')];if(!v.length)return;const W=794*v.length+130,X=(t/1000*150)%W-65;
-  v.forEach((c,i)=>{const x=X-794*i;c.style.left=x+'px';c.style.top=road(x)-1+'px';face(c,((x%794)+794)%794<397?'y':'x')})})(0);
+  v.forEach((c,i)=>{const x=X-794*i,g=794*+c.dataset.q+x;c.style.left=x+'px';c.style.top=road(g)+4+'px';c.firstChild.style.transform=`rotate(${-Math.atan((road(g-9)-road(g+9))/18)*57.296}deg)`})})(0);
 // foto diperbesar
 function light(src,cap){const l=document.createElement('div');l.className='lb';const f=document.createElement('div'),i=new Image;i.src=src;i.alt=cap||'';f.append(i);if(cap){const p=document.createElement('p');p.textContent=cap;f.append(p)}l.append(f);l.onclick=()=>l.remove();document.body.append(l)}
 book.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)return go(a.dataset.go-1);const p=e.target.closest('.phi');if(p)light(p.firstChild.src,p.parentNode.querySelector('figcaption')?.textContent)});

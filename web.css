@@ -47,7 +47,6 @@ html,body{height:100%}body{margin:0;overflow:hidden;background:#C7DBF6;font:500 
 .mv .on .w1{animation:wx 9s ease-in-out infinite}.mv .on .w2{animation:wx 7s ease-in-out -2s infinite}.mv .on .w3{animation:wx 6s ease-in-out -4s infinite}.mv .on .w4{animation:wx 8s ease-in-out -1s infinite}
 .mv .on .boat{animation:bob 4.5s ease-in-out infinite;transform-origin:298px 440px}.mv .on .cl1{animation:wx 16s ease-in-out infinite}.mv .on .cl2{animation:wx 12s ease-in-out -5s infinite}
 .mv .on .balon{animation:float 5s ease-in-out infinite}.mv .on .slot:not(.full){animation:pulse 3.2s ease-in-out infinite}
-.car .cx,.car .cy{position:absolute;left:0;top:0}
 .mv .on .masc img{animation:bobm 4.2s ease-in-out infinite}.mv .on .m2 img{animation-duration:2.6s;animation-delay:-1s}.mv .on .m3 img{animation:soar 5s ease-in-out infinite}.mv .on .m4 img{animation:hop 1.9s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes bobm{0%,100%{transform:translateY(5px) rotate(-1.5deg)}50%{transform:translateY(-9px) rotate(2deg)}}
 @keyframes soar{0%,100%{transform:translate(6px,6px) rotate(2deg)}50%{transform:translate(-8px,-10px) rotate(-3deg)}}
