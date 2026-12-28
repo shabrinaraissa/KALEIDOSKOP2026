@@ -83,3 +83,13 @@ html,body{height:100%}body{margin:0;overflow:hidden;background:#C7DBF6;font:500 
 .mv .hb.see .hm img{animation:bobm 4.2s ease-in-out infinite}
 @media(max-width:640px){#bar{gap:4px;padding:8px 6px}#bar .opt{padding:0 6px;font-size:12px;flex:0 1 auto}#no{flex:none;min-width:74px;font-size:13px}}
 #app{grid-template-columns:minmax(0,1fr)}@media(max-width:640px){#bar .opt{flex:1 1 0;min-width:0;padding:0 2px}#bar .go{flex:none;width:42px;min-width:42px;padding:0}#no{min-width:70px}}
+
+/* Tahukah kamu? (hal. 21) */
+.tk g{transform-box:fill-box;transform-origin:50% 50%}
+.mv .on .tk-tim{animation:tktim 3.4s ease-in-out infinite;transform-box:view-box;transform-origin:48px 24px}@keyframes tktim{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(5deg)}}
+.mv .on .tk-topi{animation:tktopi 3s ease-in-out infinite}@keyframes tktopi{0%,55%,100%{transform:none}25%{transform:translateY(-9px) rotate(-7deg)}40%{transform:translateY(1px)}}
+.mv .on .tk-tali{animation:tktali 1.5s ease-in-out infinite;transform-origin:50% 0}@keyframes tktali{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.mv .on .tk-lompat{animation:tklom 1.6s cubic-bezier(.4,0,.4,1) infinite}@keyframes tklom{0%,60%,100%{transform:translateY(8px)}30%{transform:translateY(-10px)}}
+.mv .on .tk-b1{animation:tkb 2.6s ease-in-out infinite}.mv .on .tk-b2{animation:tkb 2.6s ease-in-out -.9s infinite}.mv .on .tk-b3{animation:tkb 2.6s ease-in-out -1.7s infinite}@keyframes tkb{0%,100%{transform:scale(1)}50%{transform:scale(.55) rotate(45deg)}}
+.tk-tanya{transform-box:fill-box;transform-origin:50% 80%}.mv .on .tk-tanya{animation:tktanya 4s ease-in-out infinite}@keyframes tktanya{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(11deg) translateY(-6px)}}
+.mv .on .tk-g1{animation:tkg 8s ease-in-out infinite alternate}.mv .on .tk-g2{animation:tkg 6s ease-in-out -2s infinite alternate}@keyframes tkg{to{transform:translate(-22px,12px)}}
