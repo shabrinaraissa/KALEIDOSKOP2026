@@ -68,7 +68,7 @@ slots.forEach(s=>{const cap=s.querySelector('span').textContent;s.tabIndex=0;s.s
   s.onclick=()=>{const i=s.querySelector('img.fill');i?light(i.src,i.alt):say('Foto menyusul: '+cap)};
   s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.onclick()}}});
 fetch('foto/slot.json').then(r=>r.json()).then(m=>{for(const [k,f] of Object.entries(m)){const s=slots.get(k);if(!s||!f)continue;
-  const i=new Image;i.className='fill';i.alt=s.querySelector('span').textContent;i.onload=()=>{s.append(i);s.classList.add('full')};i.src='foto/'+encodeURIComponent(f)}}).catch(()=>{});
+  const i=new Image;i.className='fill';i.alt=s.querySelector('span').textContent;i.style.objectPosition=s.dataset.pos||'';i.onload=()=>{s.querySelector('img.fill')?.remove();s.append(i);s.classList.add('full')};i.src='foto/'+encodeURIComponent(f)}}).catch(()=>{});
 addEventListener('resize',fit);tog();const h=/^#hal-(\d+)$/.exec(location.hash);one=stage.clientWidth<stage.clientHeight*1.05;show(h?Math.min(N,+h[1])-1:0);
 document.fonts?.ready.then(fit);
 }
