@@ -54,7 +54,7 @@ html,body{height:100%}body{margin:0;overflow:hidden;background:#C7DBF6;font:500 
 
 /* latar pembaca dan hiasan */
 #latar{position:absolute;inset:0;width:100%;height:100%;grid-row:1}#stage{grid-row:1}#bar{position:relative}
-.mv .g1,.mv .g2,.mv .g3{animation:gs 16s ease-in-out infinite alternate}.mv .g2{animation:gs2 21s ease-in-out infinite alternate}.mv .g3{animation:gs3 13s ease-in-out infinite alternate}
+.mv svg .g1{animation:gs 16s ease-in-out infinite alternate}.mv svg .g2{animation:gs2 21s ease-in-out infinite alternate}.mv svg .g3{animation:gs3 13s ease-in-out infinite alternate}
 @keyframes gs{from{transform:translate(-14px,-10px)}to{transform:translate(22px,26px)}}@keyframes gs2{from{transform:translate(16px,14px)}to{transform:translate(-24px,-28px)}}@keyframes gs3{from{transform:translateY(14px)}to{transform:translateY(-22px)}}
 .mv .on .rs{animation:spin 48s linear infinite}
 /* hal. 16-17: masalah masuk dari kiri, jawabannya menyusul di kanan */
