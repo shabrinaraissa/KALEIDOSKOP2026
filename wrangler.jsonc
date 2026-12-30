@@ -1,0 +1,9 @@
+{
+  "name": "kaleidoskopdmr",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "keep_vars": true,
+  // run_worker_first: password dicek sebelum SEMUA file. Jangan diubah.
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": true }
+}
