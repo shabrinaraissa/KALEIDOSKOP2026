@@ -13,3 +13,7 @@ Majalah web 32 halaman. Situs statis, dibuka dari `index.html`.
   "momen-candid": "candid.jpg"
 }
 ```
+
+## Password (Cloudflare Pages)
+
+`functions/_middleware.js` meminta password sebelum semua file. Password tidak disimpan di repo, tetapi di Cloudflare: **Settings > Variables and Secrets**, nama `PASSWORD`, minimal 8 karakter. Setelah diganti, deploy ulang. Setel juga **Settings > Runtime > Fail open / closed** ke **Fail closed**.
