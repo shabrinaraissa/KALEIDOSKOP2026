@@ -21,23 +21,38 @@ async function sudahMasuk(request, sandi) {
 
 const TUTUP = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff' };
 function halaman(status, pesan, form = true) {
-  return new Response(`<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Kaleidoskop DMR 2026</title><style>
-*{box-sizing:border-box;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#C9DDF8;color:#0B1B3B;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{width:100%;max-width:400px;background:#fff;box-shadow:0 18px 50px rgba(9,23,64,.18)}
-.p{height:12px;background:linear-gradient(90deg,#1E4FE0 0 25%,#FFB81C 25% 50%,#F2553D 50% 75%,#157F63 75%)}
-.i{padding:36px 32px 34px}h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;font-weight:800}
-.s{margin:10px 0 28px}label{display:block;font-weight:600;margin-bottom:8px}
-input{width:100%;font:inherit;padding:13px 14px;border:1.5px solid #0B1B3B;border-radius:8px;background:#fff;color:inherit}
-button{width:100%;margin-top:14px;font:inherit;font-weight:700;padding:14px;border:0;border-radius:8px;background:#0B1B3B;color:#fff;cursor:pointer}
-input:focus-visible,button:focus-visible{outline:3px solid #FFB81C;outline-offset:2px}
-.g{margin-top:14px;color:#B3261E;font-weight:600}
-</style></head><body><main><div class="p"></div><div class="i"><h1>Kaleidoskop DMR&nbsp;2026</h1>${form ? `<p class="s">Masukkan password untuk membuka majalah.</p>
-<form method="post"><label for="p">Password</label><input id="p" name="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required autofocus${pesan ? ' aria-describedby="g"' : ''}><button>Buka majalah</button>${pesan ? `<p class="g" id="g" role="alert">${pesan}</p>` : ''}</form>` : `<p class="s">${pesan}</p>`}</div></main></body></html>`,
+  return new Response(`<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0B1B3B"><title>Kaleidoskop DMR 2026</title><style>
+@font-face{font-family:"Bricolage Grotesque";src:url(/fonts/bg.woff2);font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(/fonts/is.woff2);font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(440px,1fr);background:#0B1B3B;color:#fff;font:16px/1.5 "Instrument Sans",system-ui,sans-serif}
+.g{position:relative;overflow:hidden;background:#F1F4F9}
+.k{--u:max(82vw,142vh);position:absolute;left:50%;top:50%;width:var(--u);height:var(--u);margin:calc(var(--u)/-2) 0 0 calc(var(--u)/-2)}
+.k img{position:absolute;inset:0;width:100%;height:100%}
+.k0{clip-path:circle(6.7%);animation:w 7s ease-in-out infinite}.k1{clip-path:circle(17.65%);animation:s 60s linear infinite reverse}.k2{clip-path:circle(29.5%)}.k2,.k3{animation:s 110s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}@keyframes w{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(20deg)}}
+main{display:flex;flex-direction:column;justify-content:center;padding:48px clamp(32px,5vw,88px)}
+.a{font-weight:600;font-size:15px}
+h1{font:800 clamp(72px,8.6vw,136px)/.95 "Bricolage Grotesque",system-ui,sans-serif;font-stretch:75%;letter-spacing:-.018em;margin:14px 0 14px -.05em}
+.s{font:italic 600 clamp(20px,1.9vw,29px)/1.15 "Bricolage Grotesque",system-ui,sans-serif;font-stretch:75%;color:#FFB81C}
+form{margin-top:clamp(36px,6vh,64px);max-width:440px}label{display:block;font-weight:600;margin-bottom:10px}
+.b{display:flex;gap:10px}
+input{flex:1;min-width:0;height:56px;font:inherit;font-size:18px;padding:0 18px;border:0;border-radius:12px;background:#fff;color:#0B1B3B}
+button{height:56px;font:inherit;font-weight:700;padding:0 26px;border:0;border-radius:12px;background:#FFB81C;color:#0B1B3B;cursor:pointer;white-space:nowrap}button:hover{background:#FFC94D}
+input:focus-visible,button:focus-visible{outline:3px solid #9CC5F5;outline-offset:3px}
+.e{margin-top:14px;color:#FFB3A6;font-weight:600}.t{margin-top:44px;max-width:440px}
+@media(max-width:820px),(max-aspect-ratio:1/1){body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(200px,44vh) auto}.k{--u:max(150vw,66vh)}main{justify-content:flex-start;padding:28px 24px 40px}h1{font-size:clamp(66px,21.5vw,150px);margin-top:10px}.s{font-size:clamp(19px,5.4vw,34px)}form,.t{margin-top:32px;max-width:none}}
+</style></head><body><div class="g" aria-hidden="true"><div class="k"><img class="k3" src="/img/kal.jpg" alt=""><img class="k2" src="/img/kal.jpg" alt=""><img class="k1" src="/img/kal.jpg" alt=""><img class="k0" src="/img/kal.jpg" alt=""></div></div><main><p class="a">Departemen Manajemen Risiko, Bank Indonesia</p><h1>Kaleidoskop</h1><p class="s">Navigating Risk, Strengthening Resilience</p>${form ? `
+<form method="post"><label for="p">Masukkan password untuk membuka majalah</label><div class="b"><input id="p" name="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required oninvalid="this.setCustomValidity('Isi password dulu, ya.')" oninput="this.setCustomValidity('')"${pesan ? ' aria-describedby="e" autofocus' : ''}><button>Buka</button></div>${pesan ? `<p class="e" id="e" role="alert">${pesan}</p>` : ''}</form>` : `<p class="t">${pesan}</p>`}</main></body></html>`,
     { status, headers: { ...TUTUP, 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
+// Dipakai halaman masuk, jadi boleh dibuka tanpa password: gambar sampul dan dua font saja.
+const UMUM = ['/img/kal.jpg', '/fonts/bg.woff2', '/fonts/is.woff2'];
+
 export async function onRequest({ request, env, next }) {
   const sandi = (env.PASSWORD || '').trim(), url = new URL(request.url);
+  if (request.method === 'GET' && UMUM.includes(url.pathname)) return next(request);
   // Belum diatur: tetap terkunci, jangan pernah terbuka.
   if (sandi.length < MIN) return halaman(503, `Web ini masih terkunci. Password belum diatur di Cloudflare, atau kurang dari ${MIN} karakter.`, false);
 
