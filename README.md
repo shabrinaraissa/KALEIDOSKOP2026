@@ -16,4 +16,4 @@ Majalah web 32 halaman. Situs statis, dibuka dari `index.html`.
 
 ## Password (Cloudflare Workers)
 
-`worker.js` dan `functions/_middleware.js` meminta password sebelum semua file. Password tidak disimpan di repo, tetapi di Cloudflare: **Settings > Variables and Secrets**, jenis **Secret**, nama `PASSWORD`, minimal 8 karakter. Tanpa itu web tetap terkunci. Pengaturan deploy ada di `wrangler.jsonc`.
+`worker.js` dan `functions/_middleware.js` meminta password sebelum semua file. Password tidak disimpan di repo, tetapi di Cloudflare: **Settings > Variables and Secrets**, jenis **Secret**, nama `PASSWORD`, minimal 7 karakter. Tanpa itu web tetap terkunci. Pengaturan deploy ada di `wrangler.jsonc`.

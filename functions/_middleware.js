@@ -1,7 +1,7 @@
 // Penjaga password untuk Cloudflare Pages. Berjalan sebelum SEMUA file (halaman, gambar, video, font).
 // Password tidak disimpan di sini: isi di Cloudflare, Settings > Variables and Secrets, nama PASSWORD.
 // Mengganti PASSWORD (lalu deploy ulang) otomatis mengeluarkan semua orang yang sudah masuk.
-const KUKI = 'kaleidoskop', HARI = 30, MIN = 8;
+const KUKI = 'kaleidoskop', HARI = 30, MIN = 7;
 const enc = new TextEncoder();
 
 async function tanda(kunci, pesan) {
