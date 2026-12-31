@@ -1,5 +1,6 @@
 // Penjaga password untuk Cloudflare Pages. Berjalan sebelum SEMUA file (halaman, gambar, video, font).
 // Password tidak disimpan di sini: isi di Cloudflare, Settings > Variables and Secrets, nama PASSWORD.
+// Huruf besar dan kecil dianggap sama.
 // Mengganti PASSWORD (lalu deploy ulang) otomatis mengeluarkan semua orang yang sudah masuk.
 const KUKI = 'kaleidoskop', HARI = 30, MIN = 7;
 const enc = new TextEncoder();
@@ -51,7 +52,7 @@ input:focus-visible,button:focus-visible{outline:3px solid #9CC5F5;outline-offse
 const UMUM = ['/img/kal.jpg', '/fonts/bg.woff2', '/fonts/is.woff2'];
 
 export async function onRequest({ request, env, next }) {
-  const sandi = (env.PASSWORD || '').trim(), url = new URL(request.url);
+  const sandi = (env.PASSWORD || '').trim().toLowerCase(), url = new URL(request.url);
   if (request.method === 'GET' && UMUM.includes(url.pathname)) return next(request);
   // Belum diatur: tetap terkunci, jangan pernah terbuka.
   if (sandi.length < MIN) return halaman(503, `Web ini masih terkunci. Password belum diatur di Cloudflare, atau kurang dari ${MIN} karakter.`, false);
@@ -59,7 +60,7 @@ export async function onRequest({ request, env, next }) {
   if (!(await sudahMasuk(request, sandi))) {
     if (request.method === 'POST') {
       let isi = '';
-      try { isi = String((await request.formData()).get('password') || '').trim(); } catch {}
+      try { isi = String((await request.formData()).get('password') || '').trim().toLowerCase(); } catch {}
       if (!sama(await tanda(sandi, 'cek|' + isi), await tanda(sandi, 'cek|' + sandi))) return halaman(401, 'Password salah. Coba lagi.');
       const habis = Date.now() + HARI * 864e5;
       return new Response(null, { status: 303, headers: { ...TUTUP, Location: url.origin + url.pathname,
